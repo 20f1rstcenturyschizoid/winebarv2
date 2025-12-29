@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wine Cellar - Shop</title>
+    <link rel="stylesheet" href="shoponline.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <ul>
+            <li><a href="contact us.html">Contact us</a></li>
+            <li><a href="shoponline.html">Shop Online</a></li>
+            <li><a href="winebarmain.html">Home</a></li>
+            <div class="nav-brand">The Wine Cellar</div>
+        </ul>
+    </div>
+
+    <!-- PRODUCT GRID -->
+    <div class="catalogue">
+
+        <div class="wine-card" data-name="Jean Bougard" data-specs="Light, Floral, Citrusy" data-age="7" data-type="White Wine" data-price="19.99" data-img="whitw.jpg">
+            <h3 class="wine-name">White Wine - Jean Bougard</h3>
+            <img src="whitw.jpg">
+            <p>MARK: Jean Bougard</p>
+            <p>SPECS: Light, Floral, Citrusy</p>
+            <p>AGE: 7</p>
+        </div>
+
+        <div class="wine-card" data-name="Principal" data-specs="Bold, Fruity" data-age="13" data-type="Red Wine" data-price="24.99" data-img="redwinew.webp">
+            <h3 class="wine-name">Red Wine - Principal</h3>
+            <img src="redwinew.webp">
+            <p>MARK: Principal</p>
+            <p>SPECS: Bold, Fruity</p>
+            <p>AGE: 13</p>
+        </div>
+
+        <div class="wine-card" data-name="Le Rose" data-specs="Semi-sweet, Dry, Light" data-age="3" data-type="Rosé Wine" data-price="21.50" data-img="rosew.avif">
+            <h3 class="wine-name">Rosé Wine - Le Rose</h3>
+            <img src="rosew.avif">
+            <p>MARK: Le Rose</p>
+            <p>SPECS: Semi-sweet, Dry, Light</p>
+            <p>AGE: 3</p>
+        </div>
+
+            <div class="wine-card" data-name="Jean Bougard" data-specs="Light, Floral, Citrusy" data-age="7" data-type="White Wine" data-price="19.99" data-img="whitw.jpg">
+            <h3 class="wine-name">White Wine - Jean Bougard</h3>
+            <img src="goldmoet.jpg">
+            <p>MARK: Jean Bougard</p>
+            <p>SPECS: Light, Floral, Citrusy</p>
+            <p>AGE: 7</p>
+        </div>
+        <div class="wine-card" data-name="Jean Bougard" data-specs="Light, Floral, Citrusy" data-age="7" data-type="White Wine" data-price="19.99" data-img="whitw.jpg">
+            <h3 class="wine-name">White Wine - Jean Bougard</h3>
+            <img src="goldmoet.jpg">
+            <p>MARK: Jean Bougard</p>
+            <p>SPECS: Light, Floral, Citrusy</p>
+            <p>AGE: 7</p>
+        </div>
+    </div>
+
+    <!-- MINI CHECKOUT POPUP -->
+    <div class="checkout-bg" id="checkoutPanel">
+        <div class="checkout-panel">
+            <span class="close-checkout" id="closeCheckout">✕</span>
+            <img id="checkout-img" src="">
+            <div class="checkout-info">
+                <h2 id="checkout-name"></h2>
+                <p id="checkout-specs"></p>
+                <p id="checkout-type"></p>
+                <p><strong>Price: $<span id="checkout-price"></span></strong></p>
+                <label>Quantity:</label>
+                <input type="number" id="checkout-quantity" min="1" value="1">
+                <p><strong>Total: $<span id="checkout-total"></span></strong></p>
+                <button class="buy-btn">Purchase Now</button>
+            </div>
+        </div>
+    </div>
+
+<script>
+    const cards = document.querySelectorAll(".wine-card");
+    const panel = document.getElementById("checkoutPanel");
+    const closeBtn = document.getElementById("closeCheckout");
+
+    const imgEl = document.getElementById("checkout-img");
+    const nameEl = document.getElementById("checkout-name");
+    const specsEl = document.getElementById("checkout-specs");
+    const typeEl = document.getElementById("checkout-type");
+    const priceEl = document.getElementById("checkout-price");
+    const qtyEl = document.getElementById("checkout-quantity");
+    const totalEl = document.getElementById("checkout-total");
+
+    let currentPrice = 0;
+
+    cards.forEach(card => {
+        card.addEventListener("click", () => {
+            const price = parseFloat(card.dataset.price);
+            currentPrice = price;
+
+            imgEl.src = card.dataset.img;
+            nameEl.textContent = card.dataset.name;
+            specsEl.textContent = "Specs: " + card.dataset.specs;
+            typeEl.textContent = "Type: " + card.dataset.type;
+            priceEl.textContent = price.toFixed(2);
+            qtyEl.value = 1;
+            totalEl.textContent = price.toFixed(2);
+
+            panel.style.display = "flex";
+        });
+    });
+
+    qtyEl.addEventListener("input", () => {
+        const quantity = parseInt(qtyEl.value) || 1;
+        totalEl.textContent = (currentPrice * quantity).toFixed(2);
+    });
+
+    closeBtn.addEventListener("click", () => panel.style.display = "none");
+    window.addEventListener("click", (e) => { if(e.target == panel) panel.style.display = "none"; });
+</script>
+
+</body>
+</html>
